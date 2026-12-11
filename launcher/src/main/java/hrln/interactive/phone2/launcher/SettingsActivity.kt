@@ -297,10 +297,6 @@ private fun AboutGroup() {
             "Default home app",
             onClick = { context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
         ) { Disclosure(if (isHome) "phone2" else "Change") }
-        SettingsRow("Replay onboarding", divider = true, onClick = {
-            LauncherSettings.get(context).replayOnboarding()
-            context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        }) { Disclosure() }
         SettingsRow("Version", divider = true) {
             BasicText(version, style = Phone2.type.vita.body.copy(color = Phone2.vita.mute))
         }

@@ -5,7 +5,7 @@ An Android home-screen launcher, with its design system kept beside the code.
 ## Layout
 
 - `launcher/` — the launcher app (`:launcher`, Kotlin + Jetpack Compose). Package
-  `hrln.interactive.phone2.launcher`, application id `hrln.interactive.phone2`. `MainActivity` is
+  `hrln.interactive.phone2.launcher`, application id `app.androidlab.phone2`. `MainActivity` is
   registered for the `HOME` intent.
 - `designsystem/` — Android library (`:designsystem`): `Phone2Theme`, colour, spacing and type
   tokens, shared components. The launcher uses only these, never raw colours or dp literals.

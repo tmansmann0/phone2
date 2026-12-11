@@ -12,7 +12,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "hrln.interactive.phone2"
+        applicationId = "app.androidlab.phone2"
         minSdk = 31
         targetSdk = 36
         // Release tags are v<versionName> (scripts/release.sh); versionCode follows it, so 1.2.3 is 10203

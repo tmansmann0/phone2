@@ -31,7 +31,7 @@ import org.json.JSONObject
  */
 object Updater {
     private const val TAG = "Updater"
-    private const val LATEST = "https://api.github.com/repos/HarlenPostill/phone2/releases/latest"
+    private const val LATEST = "https://api.github.com/repos/tmansmann0/phone2/releases/latest"
     private const val CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000L
     private const val ACTION_STATUS = "hrln.interactive.phone2.UPDATE_STATUS"
 

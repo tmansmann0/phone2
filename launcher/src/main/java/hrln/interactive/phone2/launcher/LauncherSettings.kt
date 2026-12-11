@@ -36,17 +36,8 @@ class LauncherSettings private constructor(private val prefs: SharedPreferences)
     /** The id the system gave phone2's matched home wallpaper (HomeWallpaper), or -1. */
     var wallpaperId by pref(-1, "wallpaperId") { it.toInt() }
 
-    // Onboarding (design/specs/onboarding.md): shown until done; the drop-in plays once after it
-    var onboardingDone by pref(false, "onboardingDone")
-    var firstArrivalPlayed by pref(false, "firstArrivalPlayed")
-    var tutorialDone by pref(false, "tutorialDone")
-
-    /** Settings › About › Replay onboarding: the welcome, the drop-in and the tutorial again. */
-    fun replayOnboarding() {
-        tutorialDone = false
-        firstArrivalPlayed = false
-        onboardingDone = false
-    }
+    var firstArrivalPlayed by pref(true, "firstArrivalPlayed")
+    var tutorialDone by pref(true, "tutorialDone")
 
     /** Apps hidden from the grid, by component (they stay in search). */
     var hiddenApps by stringSet("hiddenApps") { it }
