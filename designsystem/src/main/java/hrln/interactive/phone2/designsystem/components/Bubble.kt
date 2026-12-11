@@ -35,8 +35,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.foundation.shape.GenericShape
@@ -70,6 +75,7 @@ private fun BoxScope.Face(face: SphereFace, d: Dp, glyphRatio: Float) {
             is SphereFace.Icon -> Image(
                 face.bitmap, contentDescription = null, contentScale = ContentScale.Crop,
                 modifier = Modifier.matchParentSize(),
+                filterQuality = FilterQuality.Medium,
             )
             is SphereFace.Glyph -> {
                 Box(Modifier.matchParentSize().background(face.brush))
@@ -151,19 +157,43 @@ fun Bubble(
 @Composable
 private fun BubbleGlass(face: SphereFace, modifier: Modifier) {
     val d = Size.bubble
+    val colors = vita
     Box(
         modifier
-            .sphereDepth(d, vita)
+            .drawWithCache {
+                val radius = size.minDimension / 2f
+                val shadowCenter = Offset(size.width / 2f, size.height / 2f + radius / 8f)
+                val shadow = Brush.radialGradient(
+                    0.00f to colors.shadow.bubble,
+                    0.72f to colors.shadow.bubble,
+                    1.00f to Color.Transparent,
+                    center = shadowCenter,
+                    radius = radius * 1.20f,
+                )
+                onDrawWithContent {
+                    drawCircle(shadow, radius * 1.20f, shadowCenter)
+                    drawContent()
+                }
+            }
             .clip(CircleShape)
-            .background(vita.rim),
+            .drawWithCache {
+                // Keep the anti-aliased rim inside the clip, even at one pixel per dp.
+                val width = Size.bubbleRim.toPx().coerceAtLeast(2f)
+                val radius = size.minDimension / 2f - width / 2f - 0.5f
+                val lights = Brush.verticalGradient(
+                    0.20f to Color.Transparent,
+                    0.85f to colors.light.core.copy(alpha = colors.light.core.alpha * 0.35f),
+                    1.00f to colors.light.bounce,
+                )
+                onDrawWithContent {
+                    drawContent()
+                    drawRect(lights)
+                    drawCircle(colors.rim, radius = radius, style = Stroke(width))
+                }
+            },
     ) {
         Face(face, d, glyphRatio = 0.48f)
-        Box(Modifier.matchParentSize().sphereLights(d, vita))
-        // Crescent gloss: an oval (x .2d, y .07d, .6d × .34d) that stays inside the rim; the fig's
-        // .66d-wide stadium pokes past the circle at its top corners and gets cut by the clip.
-        // With Tilt shine on it slides as you tilt, with a pool-ball specular spot
-        Box(Modifier.matchParentSize().tiltGloss(vita.gloss, vita.rim, vita.light.core, LocalTilt.current))
-        Box(Modifier.matchParentSize().border(Size.bubbleRim, vita.rim, CircleShape))
+        Box(Modifier.matchParentSize().tiltGloss(colors.gloss, colors.rim, colors.light.core, LocalTilt.current))
     }
 }
 

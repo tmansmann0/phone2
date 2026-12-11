@@ -16,7 +16,7 @@ android {
         minSdk = 31
         targetSdk = 36
         // Release tags are v<versionName> (scripts/release.sh); versionCode follows it, so 1.2.3 is 10203
-        versionName = "0.3"
+        versionName = "0.3.1"
         versionCode = versionName!!.split(".").map(String::toInt).let { v ->
             v.getOrElse(0) { 0 } * 10000 + v.getOrElse(1) { 0 } * 100 + v.getOrElse(2) { 0 }
         }
